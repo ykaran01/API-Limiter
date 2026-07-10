@@ -21,6 +21,7 @@ Project: API Rate Limiter
 - User Analytics
 
 ## Folder Structure:
+```
 src/
  ├── controllers/
  ├── middleware/
@@ -34,7 +35,7 @@ src/
  |──helper
  ├── config/
  └── app.js
-
+```
  ## Environment Variables
 
 ```env
