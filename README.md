@@ -7,7 +7,7 @@ Project: API Rate Limiter
 - MongoDB
 - Redis
 - Mongoose
-- Docker (Coming Soon)
+- Docker 
 
 ## Features:
 - API Key Authentication
