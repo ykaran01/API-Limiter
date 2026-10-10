@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken'
 import { asyncHandler } from '../utils/asyncHandler.utils.js'
 import { ApiError } from '../utils/apiError.utils.js';
-
+import { User } from '../models/user.model.js';
 export const verifyuser = asyncHandler(async (req, res, next) => {
 
     const token = req.cookies?.accessToken;

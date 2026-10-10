@@ -11,7 +11,7 @@ if count==1 then
     
 end
 
-if count>=limit then
+if count>limit then
     return {0,count}
 end
 

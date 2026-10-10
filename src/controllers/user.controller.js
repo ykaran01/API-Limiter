@@ -5,7 +5,7 @@ import { ApiResponse } from "../utils/apiResponse.util.js";
 import { generaeteAccesstokenAndRefrehToken } from "../helper/Hepler.fun.js";
 import jwt from 'jsonwebtoken'
 import bcrypt from "bcrypt"
-import mongoose from "mongoose"
+
 
 
 export const registerUser = asyncHandler(async (req, res) => {
@@ -15,19 +15,12 @@ export const registerUser = asyncHandler(async (req, res) => {
     if (user) {
         throw new ApiError(400, "User is Already present")
     }
-
- 
-
-   
-        const newUser = await User.create({
+    const newpassword = await bcrypt.hash(password,10)
+       await User.create({
             email,
             name,
-            password,
+            password:newpassword,
         });
-     
-
-        
-       
         res.status(200).json(new ApiResponse(200, null, "User created successfully"))
 })
 

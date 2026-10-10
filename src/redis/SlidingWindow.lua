@@ -10,7 +10,7 @@ redis.call("ZREMRANGEBYSCORE", key, 0, size)
 
 local count = redis.call("ZCARD", key)
 
-if count >= limit then
+if count > limit then
     return {0, count}
 end
 

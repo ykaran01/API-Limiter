@@ -6,8 +6,7 @@ export const userRouter  = Router()
 
 userRouter.post('/signup',registerUser)
 userRouter.post('/login',loginUser)
-
+userRouter.post('/refresh',refresh)
 userRouter.use(verifyuser)
 
 userRouter.get('/logout',logout)
-userRouter.post('/refresh',refresh)

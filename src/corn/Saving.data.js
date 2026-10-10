@@ -3,11 +3,8 @@ import { client } from '../config/redis.config.js'
 import { UserAnalytics } from '../models/ApiUserHistory.js'
 import { Analytics } from '../models/ApiHistory.js'
 
-
-
 export const task1 = cron.schedule("0 * * * *", async () => {
     try {
-
 
         const date = new Date().toISOString().split('T')[0]
         const overallKey = `analytics:overall:${date}`;
@@ -22,8 +19,8 @@ export const task1 = cron.schedule("0 * * * *", async () => {
 
         const totalRequest = await client.hGet(overallKey, 'totalRequests')
         if (totalRequest == null) return
-        const successfulRequest = await client.hGet(overallKey, 'sucessfulRequest')
-        const blockedRequest = await client.hGet(overallKey, 'bloackedRequest')
+        const successfulRequest = await client.hGet(overallKey, 'sucessfulRequests')
+        const blockedRequest = await client.hGet(overallKey, 'bloackedRequests')
         const generalRequest = await client.hGet(overallKey, 'generalRequest')
         const premiumRequest = await client.hGet(overallKey, 'primiumRequest')
         const allUrls = await client.hGetAll(urlkey)
@@ -54,8 +51,8 @@ export const task2 = cron.schedule(" 0 */2 * * *", async () => {
             const userKey = `analytics:user:${keyId}:${date}`;
             const userurlkey = `url:${keyId}:${date}`
             const totalRequest = await client.hGet(userKey, 'totalRequests')
-            const successfulRequest = await client.hGet(userKey, 'sucessfulRequest')
-            const blockedRequest = await client.hGet(userKey, 'bloackedRequest')
+            const successfulRequest = await client.hGet(userKey, 'sucessfulRequests')
+            const blockedRequest = await client.hGet(userKey, 'bloackedRequests')
 
             const urls = await client.hGetAll(userurlkey)
             const ans = Object.entries(urls).map(([url, count]) => ({

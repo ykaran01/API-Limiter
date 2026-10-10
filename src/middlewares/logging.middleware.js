@@ -26,9 +26,6 @@ export const logging = async (req, res, next) => {
         
         else
              await client.incr("analytics:failed")
-        
-
-
     })
     next()
     

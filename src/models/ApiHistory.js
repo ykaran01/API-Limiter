@@ -1,7 +1,7 @@
 import mongoose from "mongoose"
 
 const APIAnalytics = new mongoose.Schema({
-    Date: {
+    date: {
         type: String,
         require: true,
         index: true
@@ -19,7 +19,7 @@ const APIAnalytics = new mongoose.Schema({
         type: Number,
         default: 0
     },
-    genrealRequest: {
+    genralRequest: {
         type: Number,
         default: 0
     },

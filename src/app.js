@@ -17,5 +17,11 @@ app.use('/api/user',userRouter)
 app.use('/api/apis',apiRouter)
 app.use('/api/test',testRouter)
 
+app.get('/health',(req,res)=>{
+    return res.status(200).json({
+        message:"Hello"
+    })
+})
+
 
 export {app}

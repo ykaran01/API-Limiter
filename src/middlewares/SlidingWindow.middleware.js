@@ -65,7 +65,7 @@ const SlidingWindow = asyncHandler(async (req, res, next) => {
 
     res.set({
         "RateLimit-Limit": limit,
-        "RateLimit-Remaining": limit - count - 1,
+        "RateLimit-Remaining": limit - count,
         "RateLimit-Reset": WINDOW,
     });
 
