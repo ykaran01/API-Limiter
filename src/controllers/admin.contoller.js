@@ -22,9 +22,9 @@ export const getDashboardOverview = asyncHandler(async (req, res) => {
         throw new ApiError(404, "No analytics found for today.");
     }
 
-    const totalRequests = analytics.totalRequests || 0;
-    const blockedRequests = analytics.blockedRequests || 0;
-    const successfulRequests = analytics.successfulRequests || 0;
+    const totalRequests = analytics.totalRequest || 0;
+    const blockedRequests = analytics.blockedRequest || 0;
+    const successfulRequests = analytics.successfulRequest || 0;
 
     const successRate =
         totalRequests === 0
@@ -52,13 +52,11 @@ export const getDashboardOverview = asyncHandler(async (req, res) => {
 export const getChartData = asyncHandler(async (req, res) => {
 
     const chartData = await Analytics.find().sort({ date: -1 }).limit(Number(req.query?.days) || 7)
-
     res.status(200).json(new ApiResponse(200, chartData, 'The data detched Successfully'))
 
 })
 
 export const getTopUsers = asyncHandler(async (req, res) => {
-
     const data = await UserAnalytics.aggregate([
         {
             $group: {
@@ -77,14 +75,11 @@ export const getTopUsers = asyncHandler(async (req, res) => {
 })
 
 export const hottestEndPoint = asyncHandler(async (req, res) => {
-
     const pastsevenday = new Date()
     pastsevenday.setDate(pastsevenday.getDate() - 7)
 
     const actual = pastsevenday.toISOString().split("T")[0];
-    const data = await Analytics.find({ Date: { $gte: actual } })
-
-
+    const data = await Analytics.find({ date: { $gte: actual } })
     if (data.length == 0) {
         throw new ApiError(404, "Data not found")
     }
@@ -114,13 +109,14 @@ export const getUser = asyncHandler(async (req, res) => {
     const temp = key.split("_")[2];
     const realkey = temp.split('.')[0]
 
-    const user = await ApiKey.findOne({keyId:realkey}).populate('user','name email info').select('-key -isActive').lean()
-    if(!user){
-        throw new ApiError(401,'User did not found ')
+    const user = await ApiKey.findOne({ keyId: realkey }).populate('user', 'name email info').select('-key -isActive').lean()
+    if (!user) {
+        throw new ApiError(401, 'User did not found')
     }
-    res.status(200).json(new ApiResponse(200,user,'user data is fetched'))
+    res.status(200).json(new ApiResponse(200, user, 'user data is fetched'))
 
 })
+
 export const getUserbyId = asyncHandler(async (req, res) => {
     const { _id } = req.user
 
@@ -131,3 +127,12 @@ export const getUserbyId = asyncHandler(async (req, res) => {
 
     res.status(200).json(new ApiResponse(200, user, "User fetched Successfully"))
 })
+
+export const  AdminController = {
+    getDashboardOverview ,
+    getChartData,
+    getTopUsers,
+    hottestEndPoint,
+    getUser,
+    getUserbyId
+}

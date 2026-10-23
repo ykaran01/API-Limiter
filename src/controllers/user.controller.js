@@ -6,8 +6,6 @@ import { generaeteAccesstokenAndRefrehToken } from "../helper/Hepler.fun.js";
 import jwt from 'jsonwebtoken'
 import bcrypt from "bcrypt"
 
-
-
 export const registerUser = asyncHandler(async (req, res) => {
 
     const { name, email, password } = req.body
